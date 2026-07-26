@@ -3,13 +3,9 @@ import { supabase } from "./supabase";
 import "./App.css";
 
 function App() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(1);
   const [phase1Choice, setPhase1Choice] = useState("");
   const [phase2Choice, setPhase2Choice] = useState("");
-
-  const startStudy = () => {
-    setStep(1);
-  };
 
   const phase1Select = (choice: string) => {
     setPhase1Choice(choice);
@@ -42,141 +38,238 @@ function App() {
   return (
     <div className="app">
       <div className="phone">
+
+        {/* Status Bar */}
+
         <div className="status-bar">
           <span>9:41</span>
-          <span>📶 🔋</span>
+          <span>NSE • LIVE</span>
         </div>
 
-        <div className="header">
-          <h1>TradeNow</h1>
-        </div>
+        {/* Brand */}
 
-        {/* STEP 0 - CONSENT */}
-        {step === 0 && (
-          <div className="card">
-            <h2>Research Study</h2>
+        <div className="brand">
+          <div className="brand-dot"></div>
 
-            <p>
-              You are invited to participate in a research study on investment
-              decision making.
-            </p>
-
-            <p>
-              Your participation is voluntary. No personally identifiable
-              information will be collected.
-            </p>
-
-            <p>
-              By clicking the button below, you confirm that you are at least
-              18 years old and consent to participate.
-            </p>
-
-            <button
-              className="primary-btn"
-              onClick={startStudy}
-            >
-              I Agree & Continue
-            </button>
+          <div>
+            <h1>TradeNow</h1>
+            <span>Smart Trading Platform</span>
           </div>
-        )}
+        </div>
 
-        {/* STEP 1 */}
+        {/* ===========================
+             STEP 1
+        ============================ */}
+
         {step === 1 && (
           <>
-            <div className="progress">
-              <div
-                className="progress-fill"
-                style={{ width: "50%" }}
-              ></div>
-            </div>
 
-            <div className="card">
-              <h2>High Return Opportunity</h2>
+            <div className="trade-card">
 
-              <p>
-                <strong>Investment:</strong> ₹10,000
-              </p>
+              <div className="instrument">
 
-              <p>
-                <strong>Potential Return:</strong> 10×
-              </p>
+                <h2>NIFTY 24700 CE</h2>
+
+                <p>Weekly Expiry</p>
+
+              </div>
+
+              <div className="divider"></div>
+
+              <div className="trade-row">
+
+                <div>
+
+                  <label>Investment</label>
+
+                  <h3>₹10,000</h3>
+
+                </div>
+
+              </div>
+
+              <div className="trade-row">
+
+                <div>
+
+                  <label>Expected Return</label>
+
+                  <h3 className="green-text">
+                    ₹78,000
+                  </h3>
+
+                </div>
+
+              </div>
+
+              <div className="divider"></div>
 
               <button
-                className="primary-btn"
-                onClick={() => phase1Select("Place Order")}
+                className="place-btn"
+                onClick={() =>
+                  phase1Select("Place Order")
+                }
               >
-                Place Order
+                PLACE ORDER
               </button>
 
               <button
-                className="secondary-btn"
-                onClick={() => phase1Select("Don't Place Order")}
+                className="cancel-btn"
+                onClick={() =>
+                  phase1Select("Don't Place Order")
+                }
               >
-                Don't Place Order
+                DON'T PLACE ORDER
               </button>
+
             </div>
+
           </>
         )}
 
-        {/* STEP 2 */}
+        {/* ===========================
+             STEP 2
+        ============================ */}
+
         {step === 2 && (
-          <>
-            <div className="progress">
-              <div
-                className="progress-fill"
-                style={{ width: "100%" }}
-              ></div>
-            </div>
+          <div className="overlay">
 
-            <div className="card">
-              <h2>⚠️ Important Information</h2>
+            <div className="bottom-sheet">
 
-              <p>
-                Research shows that many retail investors lose money while
-                trading high-risk derivatives. Please review the risks before
-                making your final decision.
+              <div className="warning-icon">
+                ⚠
+              </div>
+
+              <h2>
+                BEFORE YOU CONTINUE
+              </h2>
+
+              <p className="warning-text">
+
+                This F&O opportunity is widely
+                circulated across online
+                platforms.
+
               </p>
 
+              <div className="warning-box">
+
+                <strong>
+
+                  Research indicates that
+                  9 out of 10 retail F&O
+                  traders lost money.
+
+                </strong>
+
+              </div>
+
+              <p className="question">
+
+                Would you still like to invest?
+
+              </p>
               <button
-                className="primary-btn"
-                onClick={() => finish("Place Order")}
+                className="place-btn"
+                onClick={() =>
+                  finish("Place Order")
+                }
               >
-                Place Order
+                PLACE ORDER
               </button>
 
               <button
-                className="secondary-btn"
-                onClick={() => finish("Don't Place Order")}
+                className="cancel-btn"
+                onClick={() =>
+                  finish("Don't Place Order")
+                }
               >
-                Don't Place Order
+                DON'T PLACE ORDER
               </button>
+
             </div>
-          </>
-        )}
 
-        {/* STEP 3 */}
-        {step === 3 && (
-          <div className="card">
-            <h2>Thank You!</h2>
-
-            <p>Your response has been recorded successfully.</p>
-
-            <hr />
-
-            <p>
-              <strong>Phase 1:</strong> {phase1Choice}
-            </p>
-
-            <p>
-              <strong>Phase 2:</strong> {phase2Choice}
-            </p>
-
-            <p>
-              <strong>Decision Changed:</strong>{" "}
-              {phase1Choice === phase2Choice ? "No" : "Yes"}
-            </p>
           </div>
         )}
+
+        {/* ===========================
+             STEP 3
+        ============================ */}
+
+        {step === 3 && (
+          <div className="thank-card">
+
+            <div className="success-icon">
+              ✓
+            </div>
+
+            <h2>
+              Thank You!
+            </h2>
+
+            <p className="thank-message">
+              Your response has been recorded
+              successfully.
+            </p>
+
+            <div className="summary">
+
+              <div className="summary-row">
+
+                <span>
+                  Initial Decision
+                </span>
+
+                <strong>
+                  {phase1Choice}
+                </strong>
+
+              </div>
+
+              <div className="summary-row">
+
+                <span>
+                  Final Decision
+                </span>
+
+                <strong>
+                  {phase2Choice}
+                </strong>
+
+              </div>
+
+              <div className="summary-row">
+
+                <span>
+                  Decision Changed
+                </span>
+
+                <strong
+                  className={
+                    phase1Choice === phase2Choice
+                      ? "green-text"
+                      : "orange-text"
+                  }
+                >
+                  {phase1Choice === phase2Choice
+                    ? "No"
+                    : "Yes"}
+                </strong>
+
+              </div>
+
+            </div>
+
+            <div className="footer-text">
+
+              Thank you for participating
+              in this research study.
+
+            </div>
+
+          </div>
+        )}
+
       </div>
     </div>
   );
