@@ -242,22 +242,22 @@ function App() {
               </p>
 
               <button
-                className="place-btn"
-                onClick={() =>
-                  finish("Place Order")
-                }
-              >
-                PLACE ORDER
-              </button>
+              className="cancel-btn"
+              onClick={() =>
+                finish("Don't Place Order")
+              }
+            >
+              DON'T PLACE ORDER
+            </button>
 
-              <button
-                className="cancel-btn"
-                onClick={() =>
-                  finish("Don't Place Order")
-                }
-              >
-                DON'T PLACE ORDER
-              </button>
+            <button
+              className="place-btn"
+              onClick={() =>
+                finish("Place Order")
+              }
+            >
+              PLACE ORDER
+            </button>   
 
             </div>
 
