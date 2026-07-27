@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 import "./App.css";
 
 function App() {
+  const [consentGiven, setConsentGiven] = useState(false);
   const [step, setStep] = useState(1);
   const [phase1Choice, setPhase1Choice] = useState("");
   const [phase2Choice, setPhase2Choice] = useState("");
@@ -64,6 +65,54 @@ function App() {
     setStep(3);
   };
 
+  // ===========================
+  // CONSENT PAGE
+  // ===========================
+
+  if (!consentGiven) {
+    return (
+      <div className="app">
+        <div className="phone">
+
+          <div className="consent-card">
+
+            <h2>Investment Decision-Making Study</h2>
+
+            <p>
+              Thank you for participating in this research study.
+            </p>
+
+            <p>
+              You will be shown a <strong>simulated investment opportunity</strong> and asked to make investment decisions.
+              <strong> No real money or financial transactions are involved.</strong>
+            </p>
+
+            <p>
+              Your responses are <strong>anonymous</strong> and will be used only for academic research.
+            </p>
+
+            <p>
+              By clicking <strong>"I Agree & Continue"</strong>, you confirm that you are <strong>18 years or older</strong> and consent to participate.
+            </p>
+
+            <button
+              className="place-btn"
+              onClick={() => setConsentGiven(true)}
+            >
+              I AGREE & CONTINUE
+            </button>
+
+            <div className="footer-text">
+              MBA Dissertation Research • Anonymous Responses
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <div className="phone">
@@ -90,7 +139,6 @@ function App() {
           </div>
 
         </div>
-
         {/* ===========================
               STEP 1
         ============================ */}
@@ -170,46 +218,29 @@ function App() {
             <div className="bottom-sheet">
 
               <div className="warning-icon">
-
                 ⚠
-
               </div>
 
               <h2>
-
                 BEFORE YOU CONTINUE
-
               </h2>
 
               <p className="warning-text">
-
-                This F&O opportunity is widely
-                circulated across online platforms.
-
+                This F&O opportunity is widely circulated across online platforms.
               </p>
 
               <div className="warning-box">
 
                 <strong>
-
-                  Research indicates that
-                  9 out of 10 retail F&O
-                  traders lost money.
-
+                  Research indicates that 9 out of 10 retail F&O traders lost money.
                 </strong>
 
               </div>
 
               <p className="question">
-
                 Would you still like to invest?
-
               </p>
-<p className="question">
 
-  Would you still like to invest?
-
-</p>
               <button
                 className="place-btn"
                 onClick={() =>
@@ -233,7 +264,6 @@ function App() {
           </div>
 
         )}
-
         {/* ===========================
               STEP 3
         ============================ */}
@@ -243,22 +273,15 @@ function App() {
           <div className="thank-card">
 
             <div className="success-icon">
-
               ✓
-
             </div>
 
             <h2>
-
               Thank You!
-
             </h2>
 
             <p className="thank-message">
-
-              Your response has been
-              recorded successfully.
-
+              Your response has been recorded successfully.
             </p>
 
             <div className="summary">
@@ -266,15 +289,11 @@ function App() {
               <div className="summary-row">
 
                 <span>
-
                   Initial Decision
-
                 </span>
 
                 <strong>
-
                   {phase1Choice}
-
                 </strong>
 
               </div>
@@ -282,15 +301,11 @@ function App() {
               <div className="summary-row">
 
                 <span>
-
                   Final Decision
-
                 </span>
 
                 <strong>
-
                   {phase2Choice}
-
                 </strong>
 
               </div>
@@ -298,9 +313,7 @@ function App() {
               <div className="summary-row">
 
                 <span>
-
                   Decision Changed
-
                 </span>
 
                 <strong
@@ -310,11 +323,9 @@ function App() {
                       : "orange-text"
                   }
                 >
-
                   {phase1Choice === phase2Choice
                     ? "No"
                     : "Yes"}
-
                 </strong>
 
               </div>
@@ -322,15 +333,13 @@ function App() {
             </div>
 
             <div className="footer-text">
-
-              Thank you for participating
-              in this research study.
-
+              Thank you for participating in this research study.
             </div>
 
           </div>
 
         )}
+
       </div>
     </div>
   );
