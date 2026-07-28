@@ -512,3 +512,13 @@ opacity:1;
 }
 
 }
+.finfluencer-text {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 193, 7, 0.08);
+  border-left: 3px solid #ffc107;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d6d6d6;
+}

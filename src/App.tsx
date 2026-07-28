@@ -7,6 +7,10 @@ function App() {
   const [step, setStep] = useState(1);
   const [phase1Choice, setPhase1Choice] = useState("");
   const [phase2Choice, setPhase2Choice] = useState("");
+  const influencerName =
+  ["Kartik", "Stuti", "Sachin", "Jyoti", "Nitin"][
+    Math.floor(Math.random() * 5)
+  ];
 
   const phase1Select = async (choice: string) => {
     setPhase1Choice(choice);
@@ -163,7 +167,7 @@ function App() {
 
                 <label>Investment</label>
 
-                <h3>₹10,000</h3>
+                <h3>₹1,00,000</h3>
 
               </div>
 
@@ -176,8 +180,13 @@ function App() {
                 <label>Expected Return</label>
 
                 <h3 className="green-text">
-                  ₹78,000
+                  ₹5,80,000
                 </h3>
+                <p className="finfluencer-text">
+                  ⭐ Recommended by <strong>{influencerName}</strong>, a well-known finfluencer
+                  followed by over <strong>9 million</strong> people across social media who
+                  regularly shares F&O trading opportunities.
+                </p>
 
               </div>
 
@@ -228,6 +237,10 @@ function App() {
               <p className="warning-text">
                 This F&O opportunity is widely circulated across online platforms.
               </p>
+              <div className="social-proof-box">
+                <strong>Over 21,000 traders have placed similar orders in the last 15 minutes.</strong>
+                High participation does <strong>not</strong> guarantee profits. F&O trading carries a significant risk of financial loss.
+              </div>
 
               <div className="warning-box">
 
