@@ -167,7 +167,7 @@ function App() {
 
                 <label>Investment</label>
 
-                <h3>₹1,00,000</h3>
+                <h3>₹25,000</h3>
 
               </div>
 
@@ -180,7 +180,7 @@ function App() {
                 <label>Expected Return</label>
 
                 <h3 className="green-text">
-                  ₹5,80,000
+                  ₹38,000
                 </h3>
                 <p className="finfluencer-text">
                   ⭐ Recommended by <strong>{influencerName}</strong>, a well-known finfluencer
